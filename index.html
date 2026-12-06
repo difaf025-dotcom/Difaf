@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#A80000">
+<title>تطبيق ضفاف | Banks</title>
+<link rel="manifest" href="manifest.json">
+<!-- خطوط عربية أنيقة -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- أيقونات FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+--primary-red: #A80000;
+--dark-red: #7A0000;
+--gold: #D4AF37;
+--gold-light: #F3E5AB;
+--bg-beige: #EDE6D6;
+--card-bg: #FAF7F0;
+--text-dark: #2C221E;
+--text-muted: #6E6259;
+--border-color: #D6CCB8;
+--font-main: 'Cairo', sans-serif;
+--font-literary: 'Amiri', serif;
+--base-font-size: 16px;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+font-family: var(--font-main);
+background-color: #1a1a1a; /* خلفية خارجية لشاشات الكمبيوتر */
+color: var(--text-dark);
+font-size: var(--base-font-size);
+display: flex;
+justify-content: center;
+min-height: 100vh;
+}
+
+/* حاوية الهاتف */
+.mobile-container {
+width: 100%;
+max-width: 450px;
+background-color: var(--bg-beige);
+min-height: 100vh;
+position: relative;
+display: flex;
+flex-direction: column;
+box-shadow: 0 0 25px rgba(0,0,0,0.5);
+overflow-x: hidden;
+}
+
+/* شاشة البداية (Splash Screen) */
+#splash-screen {
+position: fixed;
+inset: 0;
+max-width: 450px;
+margin: 0 auto;
+background-color: var(--bg-beige);
+z-index: 9999;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+transition: opacity 0.6s ease;
+}
+.logo-box {
+width: 140px;
+height: 140px;
+background-color: var(--primary-red);
+border: 3px solid var(--gold);
+border-radius: 24px;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 10px 25px rgba(168, 0, 0, 0.3);
+margin-bottom: 15px;
+}
+.logo-kufic {
+color: var(--gold);
+font-size: 2.5rem;
+font-weight: 900;
+letter-spacing: 2px;
+text-align: center;
+line-height: 1.2;
+}
+.brand-sub {
+color: var(--primary-red);
+font-size: 1.8rem;
+font-weight: 900;
+letter-spacing: 6px;
+text-transform: uppercase;
+}
+
+/* الشريط العلوي (Top Header) - العناصر الأربعة الثابتة */
+.top-header {
+background-color: var(--primary-red);
+color: white;
+padding: 12px 15px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 100;
+border-bottom: 2px solid var(--gold);
+}
+.header-icons {
+display: flex;
+gap: 15px;
+align-items: center;
+}
+.icon-btn {
+background: none;
+border: none;
+color: var(--gold-light);
+font-size: 1.25rem;
+cursor: pointer;
+position: relative;
+transition: transform 0.2s;
+}
+.icon-btn:active { transform: scale(0.9); }
+.badge {
+position: absolute;
+top: -5px;
+right: -6px;
+background: var(--gold);
+color: var(--dark-red);
+font-size: 0.65rem;
+font-weight: bold;
+padding: 1px 5px;
+border-radius: 10px;
+}
+
+/* شريط الحالات (Stories) */
+.stories-bar {
+display: flex;
+gap: 12px;
+padding: 12px 15px;
+background: var(--card-bg);
+border-bottom: 1px solid var(--border-color);
+overflow-x: auto;
+scrollbar-width: none;
+}
+.stories-bar::-webkit-scrollbar { display: none; }
+.story-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+min-width: 62px;
+cursor: pointer;
+}
+.story-ring {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+padding: 2px;
+border: 2px solid var(--primary-red);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+.story-ring.add-story { border-style: dashed; border-color: var(--gold); }
+.story-ring img, .story-avatar {
+width: 100%;
+height: 100%;
+border-radius: 50%;
+object-fit: cover;
+background: var(--primary-red);
+color: var(--gold);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+}
+.story-name {
+font-size: 0.72rem;
+margin-top: 4px;
+color: var(--text-dark);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+max-width: 62px;
+}
+
+/* الشبكة الرئيسية (Main Grid) */
+.main-content {
+flex: 1;
+padding: 15px;
+padding-bottom: 75px;
+}
+.role-switcher {
+background: var(--card-bg);
+border: 1px solid var(--gold);
+border-radius: 10px;
+padding: 8px 12px;
+margin-bottom: 15px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.8rem;
+}
+.role-switcher select {
+background: var(--primary-red);
+color: white;
+border: none;
+padding: 4px 8px;
+border-radius: 6px;
+font-family: var(--font-main);
+}
+
+.dashboard-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+.grid-card {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 16px;
+padding: 18px 12px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+cursor: pointer;
+transition: all 0.2s;
+box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+position: relative;
+}
+.grid-card:active {
+transform: scale(0.97);
+border-color: var(--primary-red);
+}
+.grid-card i {
+font-size: 1.8rem;
+color: var(--primary-red);
+margin-bottom: 10px;
+}
+.grid-card h3 {
+font-size: 0.95rem;
+font-weight: 700;
+color: var(--text-dark);
+}
+.grid-card span {
+font-size: 0.72rem;
+color: var(--text-muted);
+margin-top: 3px;
+}
+.grid-card.full-width {
+grid-column: span 2;
+flex-direction: row;
+justify-content: flex-start;
+text-align: right;
+gap: 15px;
+padding: 15px 20px;
+}
+.grid-card.full-width i { margin-bottom: 0; font-size: 2rem; }
+
+/* الصفحات الداخلية (Sub-views) */
+.view-section {
+display: none;
+animation: fadeIn 0.25s ease;
+}
+.view-section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 15px;
+padding-bottom: 8px;
+border-bottom: 2px solid var(--gold);
+}
+.back-btn {
+background: var(--primary-red);
+color: white;
+border: none;
+width: 32px;
+height: 32px;
+border-radius: 8px;
+cursor: pointer;
+}
+
+/* البطاقات والمنشورات */
+.post-card {
+background: var(--card-bg);
+border-radius: 12px;
+padding: 15px;
+margin-bottom: 12px;
+border: 1px solid var(--border-color);
+}
+.post-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+}
+.post-author {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.author-badge {
+background: var(--gold-light);
+color: var(--dark-red);
+font-size: 0.7rem;
+padding: 2px 6px;
+border-radius: 4px;
+font-weight: bold;
+}
+.post-body {
+font-family: var(--font-literary);
+font-size: 1.15rem;
+line-height: 1.8;
+margin-bottom: 12px;
+color: #1f1916;
+}
+.post-actions {
+display: flex;
+justify-content: space-around;
+border-top: 1px solid var(--border-color);
+padding-top: 8px;
+}
+.post-actions button {
+background: none;
+border: none;
+color: var(--text-muted);
+font-family: var(--font-main);
+font-size: 0.85rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.post-actions button.liked { color: var(--primary-red); font-weight: bold; }
+
+/* غرفة التدريب (Training Room) */
+.voice-stage {
+background: linear-gradient(135deg, var(--dark-red), var(--primary-red));
+color: white;
+border-radius: 14px;
+padding: 15px;
+margin-bottom: 12px;
+border: 1px solid var(--gold);
+}
+.stage-controls {
+display: flex;
+gap: 8px;
+margin-top: 10px;
+flex-wrap: wrap;
+}
+.btn-gold {
+background: var(--gold);
+color: var(--dark-red);
+border: none;
+padding: 6px 12px;
+border-radius: 8px;
+font-weight: bold;
+font-family: var(--font-main);
+font-size: 0.8rem;
+cursor: pointer;
+}
+.btn-red {
+background: var(--primary-red);
+color: white;
+border: none;
+padding: 8px 14px;
+border-radius: 8px;
+font-family: var(--font-main);
+cursor: pointer;
+}
+
+.chat-box {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+height: 280px;
+overflow-y: auto;
+padding: 10px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin-bottom: 10px;
+}
+.msg-bubble {
+max-width: 82%;
+padding: 8px 12px;
+border-radius: 12px;
+font-size: 0.88rem;
+position: relative;
+}
+.msg-in {
+background: white;
+align-self: flex-start;
+border: 1px solid var(--border-color);
+}
+.msg-out {
+background: #f8e8e8;
+border: 1px solid #e0b4b4;
+align-self: flex-end;
+}
+.msg-tag {
+font-size: 0.68rem;
+font-weight: bold;
+color: var(--primary-red);
+display: block;
+margin-bottom: 2px;
+}
+
+.training-input-bar {
+display: flex;
+gap: 5px;
+flex-wrap: wrap;
+}
+.training-input-bar input {
+flex: 1;
+padding: 8px 12px;
+border-radius: 8px;
+border: 1px solid var(--border-color);
+font-family: var(--font-main);
+}
+
+/* القائمة الجانبية (Drawer) */
+.side-drawer {
+position: fixed;
+top: 0;
+right: -300px;
+width: 280px;
+height: 100vh;
+background: var(--card-bg);
+z-index: 1000;
+transition: right 0.3s ease;
+box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+padding: 20px;
+display: flex;
+flex-direction: column;
+}
+.side-drawer.open { right: 0; }
+.drawer-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+z-index: 999;
+display: none;
+}
+.drawer-overlay.open { display: block; }
+.drawer-item {
+padding: 12px 0;
+border-bottom: 1px solid var(--border-color);
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+font-size: 0.92rem;
+}
+
+/* الملف الشخصي */
+.profile-card {
+background: linear-gradient(to bottom, var(--primary-red) 70px, var(--card-bg) 70px);
+border-radius: 15px;
+padding: 15px;
+text-align: center;
+border: 1px solid var(--border-color);
+margin-bottom: 15px;
+}
+.profile-avatar {
+width: 85px;
+height: 85px;
+border-radius: 50%;
+background: var(--gold);
+color: var(--dark-red);
+border: 4px solid var(--card-bg);
+margin: 15px auto 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 2rem;
+font-weight: bold;
+}
+
+/* شريط التنقل السفلي */
+.bottom-nav {
+position: fixed;
+bottom: 0;
+width: 100%;
+max-width: 450px;
+background: var(--card-bg);
+border-top: 1px solid var(--border-color);
+display: flex;
+justify-content: space-around;
+padding: 8px 0;
+z-index: 90;
+}
+.nav-item {
+background: none;
+border: none;
+color: var(--text-muted);
+display: flex;
+flex-direction: column;
+align-items: center;
+font-size: 0.72rem;
+font-family: var(--font-main);
+cursor: pointer;
+}
+.nav-item.active { color: var(--primary-red); font-weight: bold; }
+.nav-item i { font-size: 1.2rem; margin-bottom: 3px; }
+
+/* حقول الإدخال العامة */
+.form-control {
+width: 100%;
+padding: 10px;
+margin-bottom: 10px;
+border: 1px solid var(--border-color);
+border-radius: 8px;
+font-family: var(--font-main);
+background: white;
+}
+.tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 12px;
+}
+.tab-btn {
+flex: 1;
+padding: 8px;
+border: 1px solid var(--primary-red);
+background: transparent;
+color: var(--primary-red);
+border-radius: 8px;
+font-family: var(--font-main);
+cursor: pointer;
+}
+.tab-btn.active {
+background: var(--primary-red);
+color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-container" id="app">
+<!-- شاشة البداية -->
+<div id="splash-screen">
+<div class="logo-box">
+<div class="logo-kufic">ضفاف</div>
+</div>
+<div class="brand-sub">Banks</div>
+<p style="margin-top: 10px; color: var(--text-muted); font-size: 0.85rem;">منصة الكتابة الإبداعية والتدريب</p>
+</div>
+
+<!-- القائمة الجانبية (الضبط - 7 عناصر) -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<div class="side-drawer" id="side-drawer">
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+<h3 style="color:var(--primary-red);">الضبط والإعدادات</h3>
+<button onclick="toggleDrawer()" style="background:none; border:none; font-size:1.3rem;">&times;</button>
+</div>
+<div class="drawer-item" onclick="changeChatBg()">
+<span><i class="fas fa-palette"></i> خلفية المحادثات</span>
+<small style="color:var(--primary-red);">تغيير</small>
+</div>
+<div class="drawer-item" onclick="toggleFontSize()">
+<span><i class="fas fa-text-height"></i> حجم ونوع الخط</span>
+<small id="font-size-label">متوسط</small>
+</div>
+<div class="drawer-item" onclick="alert('تم تفعيل أصوات التنبيهات والإشعارات')">
+<span><i class="fas fa-bell"></i> الإشعارات والأصوات</span>
+<i class="fas fa-toggle-on" style="color:var(--primary-red);"></i>
+</div>
+<div class="drawer-item" onclick="alert('اللغة الحالية: العربية (الفصحى)')">
+<span><i class="fas fa-language"></i> ضبط اللغة</span>
+<small>العربية</small>
+</div>
+<div class="drawer-item" onclick="openView('archive-view'); toggleDrawer();">
+<span><i class="fas fa-star" style="color:var(--gold);"></i> الرسائل المميزة بنجمة</span>
+<i class="fas fa-chevron-left"></i>
+</div>
+<div class="drawer-item" onclick="shareApp()">
+<span><i class="fas fa-share-alt"></i> مشاركة التطبيق بالرابط</span>
+<i class="fas fa-copy"></i>
+</div>
+<div style="margin-top:auto; text-align:center; font-size:0.75rem; color:var(--text-muted);">
+إصدار ضفاف 1.0 - المرحلة الأولى (الكتابة الإبداعية)
+</div>
+</div>
+
+<!-- الشريط العلوي الثابت (4 عناصر: القائمة الجانبية، البحث، المدونة، الإشعارات) -->
+<header class="top-header">
+<div class="header-icons">
+<button class="icon-btn" onclick="toggleDrawer()" title="القائمة الجانبية"><i class="fas fa-bars"></i></button>
+<span style="font-weight:900; font-size:1.2rem; color:var(--gold);">ضفاف</span>
+</div>
+<div class="header-icons">
+<button class="icon-btn" onclick="openView('search-view')" title="البحث"><i class="fas fa-search"></i></button>
+<button class="icon-btn" onclick="openView('blog-view')" title="المدونة الشخصية"><i class="fas fa-book-open"></i></button>
+<button class="icon-btn" onclick="openView('notifications-view')" title="الإشعارات"><i class="fas fa-bell"></i><span class="badge">2</span></button>
+</div>
+</header>
+
+<!-- شريط الحالات (Stories) -->
+<div class="stories-bar" id="stories-section">
+<div class="story-item" onclick="addNewStory()">
+<div class="story-ring add-story">
+<div class="story-avatar"><i class="fas fa-plus"></i></div>
+</div>
+<span class="story-name">إضافة حالة</span>
+</div>
+<div class="story-item" onclick="viewStory('عادل حمد', 'أكتب لأن الكلمات هي الضفة الوحيدة الآمنة...')">
+<div class="story-ring"><div class="story-avatar">ع</div></div>
+<span class="story-name">عادل حمد</span>
+</div>
+<div class="story-item" onclick="viewStory('إدارة ضفاف', 'تذكير: ورشة القصة القصيرة تبدأ الساعة 8 مساءً')">
+<div class="story-ring"><div class="story-avatar">ض</div></div>
+<span class="story-name">إدارة ضفاف</span>
+</div>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+<!-- 1. الصفحة الرئيسية (الشبكة) -->
+<div id="home-view" class="view-section active">
+<!-- محاكي الصلاحيات لتجربة النظام كما في الدراسة الثانية -->
+<div class="role-switcher">
+<span><i class="fas fa-user-shield"></i> وضع المعاينة:</span>
+<select id="role-select" onchange="changeUserRole()">
+<option value="user">مستخدم / متدرب</option>
+<option value="trainer">المدرب (المكتب الإبداعي)</option>
+<option value="editor">محرر النشر (التقييم)</option>
+<option value="admin">المدير العام (كل الصلاحيات)</option>
+</select>
+</div>
+
+<div class="dashboard-grid">
+<!-- النشر (محتكر للمشرفين - قسم الكتابة الإبداعية) -->
+<div class="grid-card" onclick="openView('posts-view')">
+<i class="fas fa-feather-alt"></i>
+<h3>النشر الإبداعي</h3>
+<span>نصوص ومقالات الأدباء</span>
+</div>
+
+<!-- غرفة التدريب -->
+<div class="grid-card" onclick="openView('training-view')">
+<i class="fas fa-chalkboard-teacher"></i>
+<h3>غرفة التدريب</h3>
+<span>الورش والمحادثة الصوتية</span>
+</div>
+
+<!-- مجتمع ضفاف العام -->
+<div class="grid-card" onclick="openView('community-view')">
+<i class="fas fa-users"></i>
+<h3>مجتمع ضفاف</h3>
+<span>الدردشة العامة والتفاعل</span>
+</div>
+
+<!-- المحادثات الخاصة -->
+<div class="grid-card" onclick="openView('private-chat-view')">
+<i class="fas fa-comments"></i>
+<h3>المحادثات الخاصة</h3>
+<span>مراسلة الأعضاء</span>
+</div>
+
+<!-- الإرشيف -->
+<div class="grid-card" onclick="openView('archive-view')">
+<i class="fas fa-archive"></i>
+<h3>الإرشيف</h3>
+<span>المحفوظات والمؤرشفة</span>
+</div>
+
+<!-- الإعلام والتنبيهات -->
+<div class="grid-card" onclick="openView('announcements-view')">
+<i class="fas fa-bullhorn"></i>
+<h3>الإعلام والتنبيهات</h3>
+<span>قرارات وجداول الإدارة</span>
+</div>
+
+<!-- مركز الإدارة -->
+<div class="grid-card full-width" onclick="openView('admin-center-view')">
+<i class="fas fa-building"></i>
+<div>
+<h3>مركز الإدارة والمكاتب</h3>
+<span>تسليم الواجبات، طلب نشر نص، استشارة، أو شكوى</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 2. صفحة النشر (الكتابة الإبداعية فقط مبدئياً) -->
+<div id="posts-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>منشورات الكتابة الإبداعية</h3>
+</div>
+
+<!-- صندوق النشر يظهر للمشرفين والمحررين فقط -->
+<div id="admin-publish-box" class="post-card" style="display:none; border-color:var(--primary-red);">
+<h4 style="margin-bottom:8px; color:var(--primary-red);"><i class="fas fa-edit"></i> نشر نص جديد (صلاحية محرر/مدير)</h4>
+<input type="text" id="new-post-title" class="form-control" placeholder="عنوان النص الأدبي...">
+<textarea id="new-post-content" class="form-control" rows="3" placeholder="اكتب النص الإبداعي هنا..."></textarea>
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<small style="color:var(--text-muted);"><i class="fas fa-clock"></i> متاح الجدولة الزمنية</small>
+<button class="btn-red" onclick="publishPost()">نشر الآن</button>
+</div>
+</div>
+
+<div id="posts-container">
+<!-- المنشورات تُحمّل برمجياً -->
+</div>
+</div>
+
+<!-- 3. غرفة التدريب (الكتابة الإبداعية + المحادثة الصوتية + نظام الإذن) -->
+<div id="training-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>غرفة تدريب الكتابة الإبداعية</h3>
+</div>
+
+<!-- قائمة محفوظات الورش السابقة -->
+<details style="background:var(--card-bg); padding:10px; border-radius:10px; margin-bottom:10px; border:1px solid var(--border-color);">
+<summary style="font-weight:bold; cursor:pointer; color:var(--primary-red);"><i class="fas fa-folder-open"></i> محفوظات الورش التدريبية السابقة</summary>
+<ul style="list-style:none; margin-top:8px; font-size:0.85rem;">
+<li style="padding:5px 0; border-bottom:1px solid #eee;">📄 ورشة القصة القصيرة 7</li>
+<li style="padding:5px 0;">📄 ورشة الكتابة الإبداعية 5</li>
+</ul>
+</details>
+
+<!-- المحادثة الصوتية المباشرة -->
+<div class="voice-stage">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<h4 style="color:var(--gold);"><i class="fas fa-microphone-alt"></i> البث الصوتي المباشر للورشة</h4>
+<small id="voice-status">الحالة: جاري الشرح بواسطة المدرب</small>
+</div>
+<span style="background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:12px; font-size:0.75rem;">مباشر 🔴</span>
+</div>
+<div class="stage-controls" id="voice-controls">
+<!-- تتغير حسب الصلاحية -->
+</div>
+</div>
+
+<!-- شات غرفة التدريب -->
+<div class="chat-box" id="training-chat-box">
+<div class="msg-bubble msg-in">
+<span class="msg-tag">المدرب (المكتب الإبداعي)</span>
+أهلاً بكم في ورشة اليوم حول بناء الشخصية الروائية. من لديه سؤال أو تعقيب فليطلب الإذن من الأسفل.
+</div>
+</div>
+
+<!-- عناصر التفاعل الثلاثة المشروطة بالإذن -->
+<div id="training-user-controls">
+<div style="display:flex; gap:5px; margin-bottom:8px;">
+<button class="btn-gold" style="flex:1;" onclick="requestPermission('سؤال')">✋ طلب إذن: سؤال</button>
+<button class="btn-gold" style="flex:1;" onclick="requestPermission('رأي أو تعقيب')">💬 طلب إذن: رأي</button>
+<button class="btn-gold" style="flex:1;" onclick="requestPermission('مناظرة')">⚖️ طلب إذن: مناظرة</button>
+</div>
+<div class="training-input-bar" id="training-input-area" style="opacity:0.5; pointer-events:none;">
+<input type="text" id="training-msg-input" placeholder="بانتظار إذن المشرف للكتابة...">
+<button class="btn-red" onclick="sendTrainingMsg()">إرسال</button>
+</div>
+</div>
+</div>
+
+<!-- 4. مجتمع ضفاف العام -->
+<div id="community-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>مجتمع ضفاف العام</h3>
+</div>
+<div id="community-admin-bar" style="display:none; background:#fff3cd; padding:8px; border-radius:8px; margin-bottom:8px; font-size:0.8rem; justify-content:space-between;">
+<span>لوحة المشرف:</span>
+<button onclick="toggleCommunityLock()" class="btn-red" style="padding:2px 8px; font-size:0.75rem;">قفل/فتح الشات</button>
+</div>
+<div class="chat-box" id="community-chat-box">
+<div class="msg-bubble msg-in">
+<span class="msg-tag">سارة أحمد</span>
+مساء النور جميعاً، ما رأيكم في النص المنشور اليوم؟
+</div>
+</div>
+<div class="training-input-bar" id="community-input-bar">
+<button class="icon-btn" style="color:var(--primary-red);" title="تسجيل صوتي"><i class="fas fa-microphone"></i></button>
+<button class="icon-btn" style="color:var(--primary-red);" title="إرفاق صورة"><i class="fas fa-image"></i></button>
+<input type="text" id="community-input" placeholder="اكتب رسالة للمجتمع...">
+<button class="btn-red" onclick="sendCommunityMsg()"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+
+<!-- 5. المحادثات الخاصة -->
+<div id="private-chat-view" class="view-section">
+<div class="section-header" style="justify-content:space-between;">
+<div style="display:flex; align-items:center; gap:10px;">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<div>
+<h4 style="margin:0;">عادل حمد</h4>
+<small style="color:green;">متصل الآن</small>
+</div>
+</div>
+<button class="icon-btn" style="color:var(--primary-red);" onclick="alert('خيارات المحادثة: كتم الإشعارات | عرض الوسائط | حذف الدردشة | حظر | تبليغ الإدارة')"><i class="fas fa-ellipsis-v"></i></button>
+</div>
+<div class="chat-box" id="private-chat-box" style="height:320px;">
+<div class="msg-bubble msg-in" onclick="msgOptions(this)">
+أهلاً بك، هل اطلعت على مسودتي الجديدة في المدونة؟
+<div style="font-size:0.65rem; color:#888; text-align:left;">10:30 ص</div>
+</div>
+</div>
+<div class="training-input-bar">
+<button class="icon-btn" style="color:var(--primary-red);" onclick="insertFromBlog()" title="إرسال نص من المدونة"><i class="fas fa-book"></i></button>
+<button class="icon-btn" style="color:var(--primary-red);" title="تسجيل صوت"><i class="fas fa-microphone"></i></button>
+<input type="text" id="private-input" placeholder="اكتب رسالتك الخاصة...">
+<button class="btn-red" onclick="sendPrivateMsg()"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+
+<!-- 6. المدونة الشخصية (مسودات الكاتب) -->
+<div id="blog-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>مدونتي ومسوداتي</h3>
+</div>
+<div class="post-card">
+<h4><i class="fas fa-pen-nib"></i> إضافة نص جديد للمدونة</h4>
+<textarea id="blog-draft-input" class="form-control" rows="3" placeholder="اكتب مسودتك الأدبية لحفظها..."></textarea>
+<button class="btn-red" onclick="saveBlogDraft()">حفظ في المدونة</button>
+</div>
+<h4 style="margin:15px 0 8px;">النصوص المحفوظة:</h4>
+<div id="blog-list">
+<div class="post-card">
+<p class="post-body">"تمضي الحياة بنا وكأنها لن تنتهي، أعين من حجارة تراقب الاتجاهات..."</p>
+<small style="color:var(--text-muted);">محفوظ منذ 3 أيام</small>
+</div>
+</div>
+</div>
+
+<!-- 7. مركز الإدارة والمكاتب -->
+<div id="admin-center-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>مركز الإدارة (الكتابة الإبداعية)</h3>
+</div>
+<p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">اختر المكتب المختص للتواصل المباشر مع الإدارة:</p>
+
+<select id="office-type" class="form-control">
+<option value="رفع منشور">📝 مكتب التقييم: طلب رفع منشور باسمي</option>
+<option value="تسليم واجب">🎓 المكتب الإبداعي: تسليم التمارين والواجبات</option>
+<option value="استشارة">💡 المكتب الإبداعي: طلب استشارة أو سؤال</option>
+<option value="شكوى">⚠️ مكتب الموارد البشرية: تقديم شكوى</option>
+</select>
+<textarea id="office-msg" class="form-control" rows="4" placeholder="اكتب تفاصيل طلبك أو النص المرفق هنا..."></textarea>
+<button class="btn-red" style="width:100%;" onclick="submitToAdmin()">إرسال إلى المكتب المختص</button>
+</div>
+
+<!-- 8. الإرشيف -->
+<div id="archive-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>الإرشيف والمحفوظات</h3>
+</div>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchArchiveTab('posts', this)">المنشورات المحفوظة</button>
+<button class="tab-btn" onclick="switchArchiveTab('chats', this)">المحادثات المؤرشفة</button>
+</div>
+<input type="text" class="form-control" placeholder="🔍 بحث داخل الإرشيف بكلمة أو اسم...">
+<div id="archive-content">
+<p style="text-align:center; color:var(--text-muted); margin-top:20px;">لا توجد عناصر مؤرشفة حالياً.</p>
+</div>
+</div>
+
+<!-- 9. الإعلام والتنبيهات -->
+<div id="announcements-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>قناة الإعلام والتوجيه</h3>
+</div>
+<div class="post-card" style="border-right:4px solid var(--primary-red);">
+<span class="author-badge">إعلان إداري</span>
+<h4 style="margin:6px 0;">جدول الورش التدريبية للأسبوع القادم</h4>
+<p style="font-size:0.9rem;">نحيطكم علماً بأن ورشة السرد القصصي ستعقد يوم الثلاثاء الساعة 8 مساءً في غرفة التدريب.</p>
+</div>
+</div>
+
+<!-- 10. البحث الخارجي -->
+<div id="search-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>البحث في ضفاف</h3>
+</div>
+<input type="text" id="global-search-input" class="form-control" placeholder="ابحث عن كلمة في النصوص أو اسم مستخدم..." onkeyup="performSearch()">
+<div id="search-results">
+<p style="text-align:center; color:var(--text-muted); font-size:0.85rem;">اكتب للبحث في الأعضاء والمنشورات...</p>
+</div>
+</div>
+
+<!-- 11. الإشعارات -->
+<div id="notifications-view" class="view-section">
+<div class="section-header">
+<button class="back-btn" onclick="openView('home-view')"><i class="fas fa-arrow-right"></i></button>
+<h3>الإشعارات والتاقات</h3>
+</div>
+<div class="post-card">
+<p style="font-size:0.88rem;"><i class="fas fa-at" style="color:var(--primary-red);"></i> قام <b>عادل حمد</b> بالإشارة إليك (تاق) في منشور جديد.</p>
+</div>
+<div class="post-card">
+<p style="font-size:0.88rem;"><i class="fas fa-check-circle" style="color:green;"></i> تمت ترقية مستواك الأدبي من قبل الإدارة.</p>
+</div>
+</div>
+
+<!-- 12. الملف الشخصي -->
+<div id="profile-view" class="view-section">
+<div class="profile-card">
+<div class="profile-avatar">م</div>
+<h3>مصعب إبراهيم</h3>
+<span class="author-badge">الكنية: كاتب | المستوى: متقدم</span>
+<p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">Banks@dolli777 • شغوف بالأدب والكتابة الإبداعية</p>
+<button class="btn-gold" style="margin-top:10px;" onclick="editProfile()">تعديل البيانات الشخصية</button>
+</div>
+
+<!-- تغريدة الملف الشخصي (بحد أقصى 200 حرف) -->
+<div class="post-card">
+<h4>تغريدة على الملف الشخصي (الحد الأقصى 200 حرف)</h4>
+<textarea id="tweet-input" class="form-control" maxlength="200" rows="2" placeholder="اكتب خاطرة قصيرة..." oninput="updateCharCount()"></textarea>
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<small id="char-count" style="color:var(--text-muted);">0 / 200</small>
+<button class="btn-red" onclick="postProfileTweet()">تأكيد النشر</button>
+</div>
+</div>
+
+<div id="profile-tweets-list">
+<div class="post-card">
+<p class="post-body">"تمضي الحياة بنا وكأنها لن تنتهي، أعين من حجارة تراقب الاتجاهات ولا يعلمون بأنهم سيحدقون بي للأبد.... #مجنووون_بيها"</p>
+<small style="color:var(--text-muted);">منذ 3 أيام</small>
+</div>
+</div>
+
+<button class="btn-red" style="width:100%; background:#444; margin-top:10px;" onclick="alert('تم تسجيل الخروج مع الاحتفاظ ببياناتك.')">
+<i class="fas fa-sign-out-alt"></i> تسجيل خروج
+</button>
+</div>
+
+</main>
+
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav">
+<button class="nav-item active" onclick="openView('home-view', this)">
+<i class="fas fa-home"></i>
+<span>الرئيسية</span>
+</button>
+<button class="nav-item" onclick="openView('posts-view', this)">
+<i class="fas fa-feather"></i>
+<span>النشر</span>
+</button>
+<button class="nav-item" onclick="openView('training-view', this)">
+<i class="fas fa-microphone"></i>
+<span>التدريب</span>
+</button>
+<button class="nav-item" onclick="openView('profile-view', this)">
+<i class="fas fa-user"></i>
+<span>ملفي</span>
+</button>
+</nav>
+</div>
+
+<script>
+// بيانات أولية
+let currentRole = 'user';
+let hasTrainingPermission = false;
+let isCommunityLocked = false;
+let savedPosts = [];
+let postsData = [
+{
+id: 1,
+author: 'هيئة تحرير ضفاف',
+badge: 'مكتب التقييم',
+title: 'في ظلال الحرف الأول',
+content: 'الكتابة ليست مجرد حبر يُراق على الورق، بل هي محاولة مستمرة لترميم ما أفسدته الأيام في أرواحنا، وبناء ضفة ننجو إليها من صخب العالم.',
+likes: 24,
+liked: false
+}
+];
+
+// إخفاء شاشة البداية
+window.onload = () => {
+setTimeout(() => {
+const splash = document.getElementById('splash-screen');
+splash.style.opacity = '0';
+setTimeout(() => splash.style.display = 'none', 600);
+}, 1200);
+renderPosts();
+changeUserRole();
+};
+
+// التنقل بين الصفحات
+function openView(viewId, navBtn = null) {
+document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+document.getElementById(viewId).classList.add('active');
+// إظهار شريط الحالات في الرئيسية فقط
+document.getElementById('stories-section').style.display = (viewId === 'home-view') ? 'flex' : 'none';
+
+if (navBtn) {
+document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+navBtn.classList.add('active');
+}
+}
+
+// القائمة الجانبية
+function toggleDrawer() {
+document.getElementById('side-drawer').classList.toggle('open');
+document.getElementById('drawer-overlay').classList.toggle('open');
+}
+
+// تغيير الصلاحيات (محاكاة دراسة الجدوى الثانية)
+function changeUserRole() {
+currentRole = document.getElementById('role-select').value;
+
+// صلاحية النشر
+const pubBox = document.getElementById('admin-publish-box');
+pubBox.style.display = (currentRole === 'admin' || currentRole === 'editor') ? 'block' : 'none';
+
+// صلاحية غرفة التدريب
+const voiceControls = document.getElementById('voice-controls');
+const inputArea = document.getElementById('training-input-area');
+if (currentRole === 'admin' || currentRole === 'trainer') {
+voiceControls.innerHTML = `
+<button class="btn-gold" onclick="alert('تم فتح المايك للمدرب')"><i class="fas fa-microphone"></i> فتح المايك</button>
+<button class="btn-gold" onclick="grantPermission()"><i class="fas fa-check"></i> منح إذن للمتدربين</button>
+<button class="btn-gold" onclick="alert('بدأ تسجيل المحاضرة صوتياً')"><i class="fas fa-record-vinyl"></i> تسجيل الورشة</button>
+`;
+inputArea.style.opacity = '1';
+inputArea.style.pointerEvents = 'auto';
+document.getElementById('training-msg-input').placeholder = 'اكتب توجيهاً كمشرف (مفتوح دائماً)...';
+} else {
+voiceControls.innerHTML = `
+<button class="btn-gold" onclick="alert('تم إرسال طلب مداخلة صوتية للمشرف')"><i class="fas fa-hand-paper"></i> طلب التحدث صوتياً</button>
+`;
+if (!hasTrainingPermission) {
+inputArea.style.opacity = '0.5';
+inputArea.style.pointerEvents = 'none';
+document.getElementById('training-msg-input').placeholder = 'بانتظار إذن المشرف للكتابة...';
+}
+}
+
+// صلاحية مجتمع ضفاف
+document.getElementById('community-admin-bar').style.display = (currentRole === 'admin') ? 'flex' : 'none';
+}
+
+// عرض المنشورات
+function renderPosts() {
+const container = document.getElementById('posts-container');
+container.innerHTML = postsData.map(post => `
+<div class="post-card">
+<div class="post-header">
+<div class="post-author">
+<strong>${post.author}</strong>
+<span class="author-badge">${post.badge}</span>
+</div>
+${(currentRole === 'admin' || currentRole === 'editor') ? `<button onclick="deletePost(${post.id})" style="color:red; background:none; border:none;"><i class="fas fa-trash"></i></button>` : ''}
+</div>
+<h4 style="color:var(--primary-red); margin-bottom:6px;">${post.title}</h4>
+<p class="post-body">${post.content}</p>
+<div class="post-actions">
+<button class="${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+<i class="fas fa-heart"></i> تفاعل (${post.likes})
+</button>
+<button onclick="alert('تم فتح التعليقات')">
+<i class="fas fa-comment"></i> تعليق
+</button>
+<button onclick="saveToArchive(${post.id})">
+<i class="fas fa-bookmark"></i> حفظ بالإرشيف
+</button>
+</div>
+</div>
+`).join('');
+}
+
+function publishPost() {
+const title = document.getElementById('new-post-title').value;
+const content = document.getElementById('new-post-content').value;
+if (!title || !content) return alert('يرجى إدخال العنوان والنص');
+postsData.unshift({
+id: Date.now(),
+author: 'إدارة ضفاف',
+badge: 'نشر رسمي',
+title,
+content,
+likes: 0,
+liked: false
+});
+document.getElementById('new-post-title').value = '';
+document.getElementById('new-post-content').value = '';
+renderPosts();
+}
+
+function toggleLike(id) {
+const post = postsData.find(p => p.id === id);
+post.liked = !post.liked;
+post.likes += post.liked ? 1 : -1;
+renderPosts();
+}
+
+function saveToArchive(id) {
+const post = postsData.find(p => p.id === id);
+if (!savedPosts.includes(post)) {
+savedPosts.push(post);
+alert('تم حفظ المنشور في الإرشيف بنجاح!');
+}
+}
+
+// منطق غرفة التدريب وطلب الإذن
+function requestPermission(type) {
+alert(`تم إرسال طلب (${type}) إلى المدرب. في المعاينة سيتم منحك الإذن تلقائياً بعد ثانيتين لتجربة الكتابة.`);
+setTimeout(() => grantPermission(type), 1500);
+}
+
+function grantPermission(type = 'مشاركة') {
+hasTrainingPermission = true;
+const inputArea = document.getElementById('training-input-area');
+inputArea.style.opacity = '1';
+inputArea.style.pointerEvents = 'auto';
+const input = document.getElementById('training-msg-input');
+input.placeholder = `اكتب (${type}) الآن...`;
+input.dataset.msgType = type;
+}
+
+function sendTrainingMsg() {
+const input = document.getElementById('training-msg-input');
+if (!input.value.trim()) return;
+const chatBox = document.getElementById('training-chat-box');
+const tag = (currentRole === 'admin' || currentRole === 'trainer') ? 'توجيه المشرف' : (input.dataset.msgType || 'مشاركة');
+chatBox.innerHTML += `
+<div class="msg-bubble msg-out">
+<span class="msg-tag">[${tag}] أنت</span>
+${input.value}
+</div>
+`;
+input.value = '';
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// مجتمع ضفاف
+function toggleCommunityLock() {
+isCommunityLocked = !isCommunityLocked;
+const bar = document.getElementById('community-input-bar');
+bar.style.display = isCommunityLocked ? 'none' : 'flex';
+alert(isCommunityLocked ? 'تم إغلاق الشات العام من قبل المشرف' : 'تم فتح الشات العام');
+}
+
+function sendCommunityMsg() {
+const input = document.getElementById('community-input');
+if (!input.value.trim()) return;
+const box = document.getElementById('community-chat-box');
+box.innerHTML += `<div class="msg-bubble msg-out"><span class="msg-tag">أنت</span>${input.value}</div>`;
+input.value = '';
+box.scrollTop = box.scrollHeight;
+}
+
+// المحادثات الخاصة
+function sendPrivateMsg() {
+const input = document.getElementById('private-input');
+if (!input.value.trim()) return;
+const box = document.getElementById('private-chat-box');
+box.innerHTML += `<div class="msg-bubble msg-out" onclick="msgOptions(this)">${input.value}</div>`;
+input.value = '';
+box.scrollTop = box.scrollHeight;
+}
+
+function insertFromBlog() {
+document.getElementById('private-input').value = 'من مدونتي: "تمضي الحياة بنا وكأنها لن تنتهي..."';
+}
+
+function msgOptions(el) {
+if (confirm('خيارات الرسالة: هل تريد تمييز هذه الرسالة بنجمة؟')) {
+el.style.borderColor = 'var(--gold)';
+el.innerHTML += ' ⭐';
+}
+}
+
+// المدونة
+function saveBlogDraft() {
+const txt = document.getElementById('blog-draft-input').value;
+if (!txt.trim()) return;
+document.getElementById('blog-list').innerHTML = `
+<div class="post-card">
+<p class="post-body">"${txt}"</p>
+<small style="color:var(--text-muted);">محفوظ الآن</small>
+</div>
+` + document.getElementById('blog-list').innerHTML;
+document.getElementById('blog-draft-input').value = '';
+}
+
+// مركز الإدارة
+function submitToAdmin() {
+const type = document.getElementById('office-type').value;
+const msg = document.getElementById('office-msg').value;
+if (!msg.trim()) return alert('يرجى كتابة المحتوى قبل الإرسال');
+alert(`تم إرسال طلبك (${type}) بنجاح إلى المكتب المختص وسيتم الرد عليك قريباً.`);
+document.getElementById('office-msg').value = '';
+}
+
+// الملف الشخصي والتغريدات
+function updateCharCount() {
+const len = document.getElementById('tweet-input').value.length;
+document.getElementById('char-count').innerText = `${len} / 200`;
+}
+
+function postProfileTweet() {
+const txt = document.getElementById('tweet-input').value;
+if (!txt.trim()) return;
+document.getElementById('profile-tweets-list').innerHTML = `
+<div class="post-card">
+<p class="post-body">"${txt}"</p>
+<small style="color:var(--text-muted);">الآن</small>
+</div>
+` + document.getElementById('profile-tweets-list').innerHTML;
+document.getElementById('tweet-input').value = '';
+updateCharCount();
+}
+
+// الحالات (Stories)
+function addNewStory() {
+const text = prompt('اكتب نص الحالة الجديدة (أو اختر صورة/صوت في النسخة الكاملة):');
+if (text) alert('تم نشر حالتك لمدة 24 ساعة!');
+}
+function viewStory(user, content) {
+alert(`حالة ${user}:\n\n"${content}"`);
+}
+
+// إعدادات القائمة الجانبية
+let bgToggle = false;
+function changeChatBg() {
+bgToggle = !bgToggle;
+document.querySelectorAll('.chat-box').forEach(b => {
+b.style.backgroundColor = bgToggle ? '#e3d9c6' : '#FAF7F0';
+});
+}
+
+let fontStep = 0;
+function toggleFontSize() {
+fontStep = (fontStep + 1) % 3;
+const sizes = ['16px', '18px', '14px'];
+const labels = ['متوسط', 'كبير', 'صغير'];
+document.documentElement.style.setProperty('--base-font-size', sizes[fontStep]);
+document.getElementById('font-size-label').innerText = labels[fontStep];
+}
+
+function shareApp() {
+navigator.clipboard?.writeText(window.location.href);
+alert('تم نسخ رابط مشاركة تطبيق ضفاف!');
+}
+
+function switchArchiveTab(tab, btn) {
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const content = document.getElementById('archive-content');
+if (tab === 'posts') {
+content.innerHTML = savedPosts.length ? savedPosts.map(p => `<div class="post-card"><h4>${p.title}</h4><p>${p.content}</p></div>`).join('') : '<p style="text-align:center; color:#888;">لا توجد منشورات محفوظة.</p>';
+} else {
+content.innerHTML = '<div class="post-card"><strong>عادل حمد</strong><p style="font-size:0.8rem;">محادثة مؤرشفة</p></div>';
+}
+}
+
+function performSearch() {
+const q = document.getElementById('global-search-input').value.trim();
+const res = document.getElementById('search-results');
+if (!q) {
+res.innerHTML = '';
+return;
+}
+res.innerHTML = `<div class="post-card">نتائج البحث عن "<b>${q}</b>":<br><small>• عضو: عادل حمد<br>• نص: في ظلال الحرف الأول</small></div>`;
+}
+</script>
+
+</body>
+</html>
+v
