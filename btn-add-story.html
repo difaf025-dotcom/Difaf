@@ -1,0 +1,25 @@
+<button id="btn-add-story" type="button" style="background:none;border:none;display:inline-flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-family:'Cairo',sans-serif;">
+<span style="width:58px;height:58px;border-radius:50%;border:2px dashed #D4AF37;background:#A80000;color:#F3E5AB;display:flex;align-items:center;justify-content:center;font-size:1.25rem;">
+<i class="fas fa-plus"></i>
+</span>
+<span style="font-size:0.75rem;color:#2C221E;font-weight:600;">إضافة حالة</span>
+</button>
+<script>
+document.getElementById("btn-add-story")?.addEventListener("click", async () => {
+const text = prompt("اكتب نص الحالة الجديدة:");
+if (!text || !text.trim()) return;
+const entry = {
+user: window.appState?.profile?.name || "مستخدم ضفاف",
+text: text.trim(),
+createdAt: Date.now()
+};
+if (window.db) {
+await window.db.collection("stories").add(entry);
+}
+if (window.appState && Array.isArray(window.appState.stories)) {
+window.appState.stories.unshift(entry);
+if (typeof saveAppState === "function") await saveAppState();
+if (typeof renderStories === "function") renderStories();
+}
+});
+</script>
