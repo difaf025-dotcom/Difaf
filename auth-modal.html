@@ -1,0 +1,159 @@
+<div id="df-auth-modal" class="df-auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+<div class="df-auth-card">
+<div class="df-auth-head">
+<div class="df-auth-logo">ضفاف</div>
+<h2 id="auth-title">بوابة الدخول | Banks</h2>
+<p>سجّل بحسابك للمتابعة كمستخدم أو كمدرب</p>
+</div>
+
+<div class="df-auth-tabs">
+<button id="auth-tab-login" type="button" class="df-auth-tab active" onclick="switchAuthTab('login')">دخول</button>
+<button id="auth-tab-register" type="button" class="df-auth-tab" onclick="switchAuthTab('register')">حساب جديد</button>
+</div>
+
+<form id="df-auth-form" onsubmit="handleAuthSubmit(event)">
+<div id="auth-name-group" style="display:none;margin-bottom:10px;">
+<label class="df-auth-label">الاسم الكامل</label>
+<input id="auth-name" type="text" class="df-auth-input" placeholder="مثال: مصعب إبراهيم">
+</div>
+
+<div id="auth-role-group" style="display:none;margin-bottom:12px;">
+<label class="df-auth-label">نوع الحساب</label>
+<div class="df-role-grid">
+<button type="button" data-role-value="user" class="df-role-choice active" onclick="selectAuthRole('user', this)">
+<i class="fas fa-user-graduate"></i>
+<strong>مستخدم / متدرب</strong>
+</button>
+<button type="button" data-role-value="trainer" class="df-role-choice" onclick="selectAuthRole('trainer', this)">
+<i class="fas fa-chalkboard-teacher"></i>
+<strong>مدرب</strong>
+</button>
+</div>
+</div>
+
+<div style="margin-bottom:10px;">
+<label class="df-auth-label">البريد الإلكتروني</label>
+<input id="auth-email" type="email" required class="df-auth-input" placeholder="name@example.com">
+</div>
+
+<div style="margin-bottom:14px;">
+<label class="df-auth-label">كلمة المرور</label>
+<input id="auth-password" type="password" required minlength="6" class="df-auth-input" placeholder="6 أحرف على الأقل">
+</div>
+
+<div id="auth-error" class="df-auth-error"></div>
+
+<button id="auth-submit-btn" type="submit" class="df-auth-btn df-auth-btn--primary" style="width:100%;">
+تسجيل الدخول
+</button>
+</form>
+</div>
+</div>
+
+<style>
+.df-auth-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(24, 16, 14, 0.78);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 10000;
+font-family: "Cairo", sans-serif;
+}
+.df-auth-backdrop.open { display: flex; }
+.df-auth-card {
+width: 100%;
+max-width: 410px;
+background: #FAF7F0;
+border: 2px solid #D4AF37;
+border-radius: 20px;
+padding: 20px;
+color: #2C221E;
+}
+.df-auth-head { text-align: center; margin-bottom: 14px; }
+.df-auth-logo {
+width: 58px; height: 58px; margin: 0 auto 8px;
+border-radius: 16px; background: #A80000; color: #D4AF37;
+display: flex; align-items: center; justify-content: center;
+font-weight: 900; font-size: 1.3rem; border: 2px solid #D4AF37;
+}
+.df-auth-head h2 { font-size: 1.15rem; color: #7A0000; }
+.df-auth-head p { font-size: 0.8rem; color: #6E6259; }
+.df-auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.df-auth-tab {
+flex: 1; padding: 8px; border-radius: 10px;
+border: 1px solid #A80000; background: transparent; color: #A80000;
+font-family: inherit; font-weight: 700; cursor: pointer;
+}
+.df-auth-tab.active { background: #A80000; color: #fff; }
+.df-auth-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+.df-auth-input {
+width: 100%; padding: 10px 12px; border-radius: 10px;
+border: 1px solid #D6CCB8; background: #fff; font-family: inherit;
+}
+.df-role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.df-role-choice {
+border: 1px solid #D6CCB8; background: #fff; border-radius: 12px;
+padding: 10px 8px; display: flex; flex-direction: column; align-items: center;
+gap: 4px; cursor: pointer; font-family: inherit; color: #2C221E;
+}
+.df-role-choice i { color: #A80000; font-size: 1.15rem; }
+.df-role-choice.active { border-color: #A80000; background: #f8e8e8; }
+.df-auth-btn {
+border: none; border-radius: 10px; padding: 10px 14px;
+font-family: inherit; font-weight: 700; cursor: pointer;
+display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.df-auth-btn--primary { background: #A80000; color: #fff; }
+.df-auth-btn--gold { background: #D4AF37; color: #7A0000; }
+.df-auth-btn--danger { background: #444; color: #fff; }
+.df-auth-error { color: #9b1c1c; font-size: 0.8rem; margin-bottom: 8px; min-height: 18px; }
+</style>
+
+<script>
+let authMode = "login";
+let selectedRole = "user";
+
+function switchAuthTab(mode) {
+authMode = mode;
+const isReg = mode === "register";
+document.getElementById("auth-tab-login").classList.toggle("active", !isReg);
+document.getElementById("auth-tab-register").classList.toggle("active", isReg);
+document.getElementById("auth-name-group").style.display = isReg ? "block" : "none";
+document.getElementById("auth-role-group").style.display = isReg ? "block" : "none";
+document.getElementById("auth-submit-btn").textContent = isReg ? "إنشاء الحساب" : "تسجيل الدخول";
+document.getElementById("auth-error").textContent = "";
+}
+
+function selectAuthRole(role, btn) {
+selectedRole = role;
+document.querySelectorAll("#auth-role-group .df-role-choice").forEach((el) => el.classList.remove("active"));
+btn.classList.add("active");
+}
+
+async function handleAuthSubmit(e) {
+e.preventDefault();
+const errEl = document.getElementById("auth-error");
+const btn = document.getElementById("auth-submit-btn");
+errEl.textContent = "";
+btn.disabled = true;
+
+try {
+const email = document.getElementById("auth-email").value;
+const password = document.getElementById("auth-password").value;
+
+if (authMode === "register") {
+const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+await window.DhafafAuth.register({ name, email, password, role: selectedRole });
+} else {
+await window.DhafafAuth.login(email, password);
+}
+} catch (err) {
+errEl.textContent = "تعذر إتمام العملية: تحقق من البريد وكلمة المرور أو إعدادات Firebase.";
+} finally {
+btn.disabled = false;
+}
+}
+</script>
