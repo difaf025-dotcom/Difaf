@@ -1,0 +1,9 @@
+<button id="btn-search" class="df-btn-icon" type="button" aria-label="البحث">
+<i class="fas fa-search"></i>
+</button>
+<script>
+document.getElementById("btn-search")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("search-view");
+document.getElementById("global-search-input")?.focus();
+});
+</script>
