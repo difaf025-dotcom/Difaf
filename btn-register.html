@@ -1,0 +1,10 @@
+<button id="btn-auth-register" type="button" class="df-auth-btn df-auth-btn--gold">
+<i class="fas fa-user-plus"></i>
+<span>إنشاء حساب</span>
+</button>
+<script>
+document.getElementById("btn-auth-register")?.addEventListener("click", () => {
+window.DhafafAuth?.openModal();
+document.getElementById("auth-tab-register")?.click();
+});
+</script>
