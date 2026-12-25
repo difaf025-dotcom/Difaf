@@ -1,0 +1,10 @@
+<button id="btn-auth-login" type="button" class="df-auth-btn df-auth-btn--primary">
+<i class="fas fa-right-to-bracket"></i>
+<span>تسجيل الدخول</span>
+</button>
+<script>
+document.getElementById("btn-auth-login")?.addEventListener("click", () => {
+window.DhafafAuth?.openModal();
+document.getElementById("auth-tab-login")?.click();
+});
+</script>
