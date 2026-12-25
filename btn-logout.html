@@ -1,0 +1,10 @@
+<button id="btn-auth-logout" type="button" class="df-auth-btn df-auth-btn--danger">
+<i class="fas fa-sign-out-alt"></i>
+<span>تسجيل الخروج</span>
+</button>
+<script>
+document.getElementById("btn-auth-logout")?.addEventListener("click", async () => {
+if (!confirm("هل تريد تسجيل الخروج من حسابك؟")) return;
+await window.DhafafAuth?.logout();
+});
+</script>
