@@ -1,0 +1,9 @@
+<button id="btn-nav-training" class="df-nav-btn" type="button">
+<i class="fas fa-microphone"></i>
+<span>التدريب</span>
+</button>
+<script>
+document.getElementById("btn-nav-training")?.addEventListener("click", function () {
+if (typeof openView === "function") openView("training-view", this);
+});
+</script>
