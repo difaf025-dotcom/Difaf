@@ -1,0 +1,9 @@
+<button id="btn-nav-home" class="df-nav-btn active" type="button">
+<i class="fas fa-home"></i>
+<span>الرئيسية</span>
+</button>
+<script>
+document.getElementById("btn-nav-home")?.addEventListener("click", function () {
+if (typeof openView === "function") openView("home-view", this);
+});
+</script>
