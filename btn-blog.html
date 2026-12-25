@@ -1,0 +1,8 @@
+<button id="btn-blog" class="df-btn-icon" type="button" aria-label="المدونة">
+<i class="fas fa-book-open"></i>
+</button>
+<script>
+document.getElementById("btn-blog")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("blog-view");
+});
+</script>
