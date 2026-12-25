@@ -1,0 +1,9 @@
+<button id="btn-nav-profile" class="df-nav-btn" type="button">
+<i class="fas fa-user"></i>
+<span>ملفي</span>
+</button>
+<script>
+document.getElementById("btn-nav-profile")?.addEventListener("click", function () {
+if (typeof openView === "function") openView("profile-view", this);
+});
+</script>
