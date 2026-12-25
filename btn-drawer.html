@@ -1,0 +1,9 @@
+<button id="btn-drawer" class="df-btn-icon" type="button" aria-label="القائمة الجانبية">
+<i class="fas fa-bars"></i>
+</button>
+<script>
+document.getElementById("btn-drawer")?.addEventListener("click", () => {
+document.getElementById("side-drawer")?.classList.toggle("open");
+document.getElementById("drawer-overlay")?.classList.toggle("open");
+});
+</script>
