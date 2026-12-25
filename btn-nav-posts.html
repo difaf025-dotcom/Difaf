@@ -1,0 +1,9 @@
+<button id="btn-nav-posts" class="df-nav-btn" type="button">
+<i class="fas fa-feather"></i>
+<span>النشر</span>
+</button>
+<script>
+document.getElementById("btn-nav-posts")?.addEventListener("click", function () {
+if (typeof openView === "function") openView("posts-view", this);
+});
+</script>
