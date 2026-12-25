@@ -1,0 +1,10 @@
+<button id="btn-community" class="df-grid-btn" type="button">
+<i class="fas fa-users"></i>
+<strong>مجتمع ضفاف</strong>
+<small>الدردشة العامة والتفاعل</small>
+</button>
+<script>
+document.getElementById("btn-community")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("community-view");
+});
+</script>
