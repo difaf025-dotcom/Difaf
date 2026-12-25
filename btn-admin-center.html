@@ -1,0 +1,12 @@
+<button id="btn-admin-center" class="df-grid-btn df-grid-btn--wide" type="button">
+<i class="fas fa-building"></i>
+<div>
+<strong>مركز الإدارة والمكاتب</strong><br>
+<small>تسليم الواجبات، طلب نشر نص، استشارة، أو شكوى</small>
+</div>
+</button>
+<script>
+document.getElementById("btn-admin-center")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("admin-center-view");
+});
+</script>
