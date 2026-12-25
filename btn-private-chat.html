@@ -1,0 +1,10 @@
+<button id="btn-private-chat" class="df-grid-btn" type="button">
+<i class="fas fa-comments"></i>
+<strong>المحادثات الخاصة</strong>
+<small>مراسلة الأعضاء</small>
+</button>
+<script>
+document.getElementById("btn-private-chat")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("private-chat-view");
+});
+</script>
