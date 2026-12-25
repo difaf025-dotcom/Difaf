@@ -1,0 +1,10 @@
+<button id="btn-announcements" class="df-grid-btn" type="button">
+<i class="fas fa-bullhorn"></i>
+<strong>الإعلام والتنبيهات</strong>
+<small>قرارات وجداول الإدارة</small>
+</button>
+<script>
+document.getElementById("btn-announcements")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("announcements-view");
+});
+</script>
