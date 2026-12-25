@@ -1,0 +1,10 @@
+<button id="btn-posts" class="df-grid-btn" type="button">
+<i class="fas fa-feather-alt"></i>
+<strong>النشر الإبداعي</strong>
+<small>نصوص ومقالات الأدباء</small>
+</button>
+<script>
+document.getElementById("btn-posts")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("posts-view");
+});
+</script>
