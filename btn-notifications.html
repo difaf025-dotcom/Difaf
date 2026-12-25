@@ -1,0 +1,9 @@
+<button id="btn-notifications" class="df-btn-icon" type="button" aria-label="الإشعارات" style="position:relative;">
+<i class="fas fa-bell"></i>
+<span id="notif-badge" style="position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#D4AF37;color:#7A0000;font-size:0.68rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">2</span>
+</button>
+<script>
+document.getElementById("btn-notifications")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("notifications-view");
+});
+</script>
