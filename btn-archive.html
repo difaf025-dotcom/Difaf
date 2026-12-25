@@ -1,0 +1,10 @@
+<button id="btn-archive" class="df-grid-btn" type="button">
+<i class="fas fa-archive"></i>
+<strong>الإرشيف</strong>
+<small>المحفوظات والمؤرشفة</small>
+</button>
+<script>
+document.getElementById("btn-archive")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("archive-view");
+});
+</script>
