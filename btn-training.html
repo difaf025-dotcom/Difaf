@@ -1,0 +1,10 @@
+<button id="btn-training" class="df-grid-btn" type="button">
+<i class="fas fa-chalkboard-teacher"></i>
+<strong>غرفة التدريب</strong>
+<small>الورش والمحادثة الصوتية</small>
+</button>
+<script>
+document.getElementById("btn-training")?.addEventListener("click", () => {
+if (typeof openView === "function") openView("training-view");
+});
+</script>
